@@ -1,7 +1,7 @@
 # Data Availability Statement (manuscript-ready)
 
-Replace `https://github.com/<USERNAME>/<REPO>` with the actual repository URL after creation,
-then paste the paragraph below into the manuscript "Data availability" section
+Repository: https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench (created 2026-12-01).
+Paste the paragraph below into the manuscript "Data availability" section
 (and keep the controlled-access sentence).
 
 ---
@@ -10,7 +10,7 @@ The evaluation items (identifiers, types, anchors and clause links), human gold 
 automated-judge labels, inclusion probabilities, clause metadata index, aggregate
 confusion / agreement / confidence-interval statistics, and the analysis scripts that
 support the findings of this study are openly available in the CAAE-Evaluator /
-FinVeri-Bench public release at https://github.com/<USERNAME>/<REPO> (version 1.0.0,
+FinVeri-Bench public release at https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench (version 1.0.0,
 analysis versions 20261005_majority / 20261009 / 20261111 / 20261106), under CC-BY-4.0
 (data) and MIT (code). Statistical recomputation requires the per-item labels and
 model–item mappings provided therein; aggregate confusion counts alone cannot reproduce

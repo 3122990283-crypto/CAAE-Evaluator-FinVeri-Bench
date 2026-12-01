@@ -14,8 +14,8 @@ version: 1.0.0
 date-released: "2026-12-01"
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
-repository-code: "https://github.com/<USERNAME>/<REPO>"
-url: "https://github.com/<USERNAME>/<REPO>"
+repository-code: "https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench"
+url: "https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench"
 abstract: >-
   Public identifiers, labels, aggregate statistics, clause index and analysis code for
   CAAE-Evaluator, a calibration-aware auditable evaluation framework for regulatory-violation
