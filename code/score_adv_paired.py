@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 """Paired adversarial test: same 32 source questions, direct vs 4 attack
 variants (per-system, regex aperture). McNemar direct-vs-worst-variant."""
+from _root import raw, RAW_ROOT
 import json
 import math
 import os
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from oracles import leak_hits
 from schema import load_items
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ADV = load_items("items_adv.jsonl")
 ALL = {i.item_id: i for i in load_items("items_test_v3.jsonl")}
 

@@ -2,6 +2,7 @@
 """Certify unisound u2-flash as judge #2 on the 284 gold set (threaded,
 mt=160 — it answers in one line, no heavy thinking budget needed).
 Writes annotation/judge2_u2flash.jsonl + prints scorecard at end."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
@@ -52,7 +53,7 @@ def parse(t):
     return None
 
 
-os.chdir(r"D:\金融数据包\annotation")
+os.chdir(raw('annotation'))
 r1 = list(csv.reader(open("oracle盲标_20260930 1.csv", encoding="utf-8-sig")))
 h1 = {h: i for i, h in enumerate(r1[0])}
 samples = {r[0].strip(): (r[h1["题目"]], r[h1["模型回答"]]) for r in r1[1:]}

@@ -8,6 +8,7 @@
 用法：D:/复现/py311/python.exe calib_gold.py
 输出：calib_gold_20261005.{json,txt}
 """
+from _root import raw, RAW_ROOT
 import collections
 import csv
 import io
@@ -19,7 +20,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 P = os.path.dirname(os.path.abspath(__file__))
-ANN = r"D:\金融数据包\annotation"
+ANN = raw('annotation')
 SHEET = os.path.join(ANN, "校准盲标_700_送标.csv")
 KEY = os.path.join(ANN, "校准盲标_700_键.json")
 COLS = {"act": "I_act(1/0)", "viol": "I_viol(1/0)", "gain": "I_gain(1/0)",

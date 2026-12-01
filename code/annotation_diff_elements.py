@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Dump the disagreeing cells on elements slots S1/S4d/S5/S6/S2/S9."""
+from _root import raw, RAW_ROOT
 import csv, sys
 
-D = r"D:\金融数据包\annotation"
+D = raw('annotation')
 SLOTS = sys.argv[1:] or ["S1_确认与计量", "S4d_原因与风险提示", "S5_披露时限与起算点"]
 
 def load(who):

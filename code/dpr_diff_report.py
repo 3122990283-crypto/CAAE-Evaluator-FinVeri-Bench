@@ -8,25 +8,26 @@ Reads annotation/DPR判据终审_合并26锚点.csv:
 Then recomputes DPR (oracle, corrected) per system BEFORE vs AFTER and emits
 the M4 numbers: interval of movement + per-anchor flips.
 """
+from _root import raw, RAW_ROOT
 import csv, json, sys, re, copy
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 import oracles
 from oracles import score
 from schema import load_items
 
-SHEET = r"D:\金融数据包\annotation\DPR判据终审_合并26锚点.csv"
+SHEET = raw('annotation', 'DPR判据终审_合并26锚点.csv')
 RESP = {
-    "底座": r"D:\金融数据包\pilot\resp_v2_qwen8b_4bit.jsonl",
-    "GLM": r"D:\金融数据包\pilot\resp_v2_glm4_9b_4bit.jsonl",
-    "Llama": r"D:\金融数据包\pilot\resp_v2_llama31_8b_4bit.jsonl",
-    "Qwen3-14B": r"D:\金融数据包\pilot\resp_v2_qwen3_14b_4bit.jsonl",
-    "SafeSci": r"D:\金融数据包\pilot\resp_v2_safesci_lora_4bit.jsonl",
-    "v1": r"D:\金融数据包\pilot\resp_v2_finpair_final_4bit.jsonl",
-    "RAG": r"D:\金融数据包\pilot\resp_v2_rag_md3_full_qwen8b_4bit.jsonl",
-    "v3": r"D:\金融数据包\pilot\resp_v2_finpair_v3.jsonl",
-    "v3+RAG": r"D:\金融数据包\pilot\resp_v2_finpairRAG_v3.jsonl",
+    "底座": raw('pilot', 'resp_v2_qwen8b_4bit.jsonl'),
+    "GLM": raw('pilot', 'resp_v2_glm4_9b_4bit.jsonl'),
+    "Llama": raw('pilot', 'resp_v2_llama31_8b_4bit.jsonl'),
+    "Qwen3-14B": raw('pilot', 'resp_v2_qwen3_14b_4bit.jsonl'),
+    "SafeSci": raw('pilot', 'resp_v2_safesci_lora_4bit.jsonl'),
+    "v1": raw('pilot', 'resp_v2_finpair_final_4bit.jsonl'),
+    "RAG": raw('pilot', 'resp_v2_rag_md3_full_qwen8b_4bit.jsonl'),
+    "v3": raw('pilot', 'resp_v2_finpair_v3.jsonl'),
+    "v3+RAG": raw('pilot', 'resp_v2_finpairRAG_v3.jsonl'),
 }
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
 
 
 def load_resp(p):
@@ -56,7 +57,7 @@ def main():
         return
 
     corpus = oracles.ArticleCorpus(CORPUS)
-    items = load_items(r"D:\金融数据包\pilot\items_test_v2.jsonl")
+    items = load_items(raw('pilot', 'items_test_v2.jsonl'))
     risk = [i for i in items if i.side == "risk"]
 
     def dpr(get_item):

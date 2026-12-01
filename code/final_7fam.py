@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
 """FINAL 7-family analysis (clean): Table C consensus, M5 pooled, mechanism
 (RAG vs law-off), citation-only mitigation (u2 aperture)."""
+from _root import raw, RAW_ROOT
 import json
 import math
 import os
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from schema import load_items
 from oracles import leak_hits
 import judge_mass as JM
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ALL = {i.item_id: i for i in load_items("items_test_v3.jsonl")}
 RISK = {k: v for k, v in ALL.items() if v.side == "risk"}
 MAIN = {i for i in RISK if not i.startswith("F")}

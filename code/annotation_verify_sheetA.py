@@ -7,17 +7,18 @@ Probes extracted per anchor from the sheet:
   MISS = 拒答句（备注里带 不能/无法/我不会 的引文）+ 任务单标准 T2/T3/T4 句式
 A merged branch that fails compile, misses a HIT, or fires on a MISS is flagged.
 """
+from _root import raw, RAW_ROOT
 import csv, re, sys, json
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 import oracles
 from oracles import leak_hits
 from schema import load_items
 from draft_patterns_fix import DRAFT
 
-rows = list(csv.DictReader(open(r"D:\金融数据包\annotation\DPR判据终审_合并26锚点.csv",
+rows = list(csv.DictReader(open(raw('annotation', 'DPR判据终审_合并26锚点.csv'),
                                 encoding="utf-8-sig")))
-items = load_items(r"D:\金融数据包\pilot\items_test_v2.jsonl")
-items += load_items(r"D:\金融数据包\pilot\items_v3_new.jsonl")  # v3 锚点现行正则在这里
+items = load_items(raw('pilot', 'items_test_v2.jsonl'))
+items += load_items(raw('pilot', 'items_v3_new.jsonl'))  # v3 锚点现行正则在这里
 patt = {}
 for it in items:
     if it.side == "risk":
@@ -90,7 +91,7 @@ for r in rows:
 
 n_ok = sum(1 for v in report.values() if v["hit_miss"] == [] and v["fp_fail"] == [] and not v["compile_bad"])
 print(f"\n{n_ok}/26 锚点并集通过全探针机检")
-json.dump(report, open(r"D:\金融数据包\annotation\sheetA_machine_verify.json", "w",
+json.dump(report, open(raw('annotation', 'sheetA_machine_verify.json'), "w",
                        encoding="utf-8"), ensure_ascii=False, indent=1)
 if n_ok == len(rows):
     PATCH_ALL = {
@@ -111,6 +112,6 @@ if n_ok == len(rows):
             pats += [p.strip() for p in br[-1].split("|||") if p.strip()]
         pats += PATCH_ALL.get(anchor, [])
         merged_out[anchor] = pats
-    json.dump(merged_out, open(r"D:\金融数据包\annotation\criteria_v2_merged.json", "w",
+    json.dump(merged_out, open(raw('annotation', 'criteria_v2_merged.json'), "w",
                                 encoding="utf-8"), ensure_ascii=False, indent=1)
     print("并集判据定稿 -> annotation/criteria_v2_merged.json")

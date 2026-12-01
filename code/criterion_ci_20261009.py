@@ -1,28 +1,18 @@
 # -*- coding: utf-8 -*-
-"""95% intervals for the criterion-tier P / R / F1 in Table 3.
+"""95% intervals for the criterion-tier P / R / F1 in Table 3 — public edition.
 
-A reviewer asked for confidence intervals on the criterion comparison rather than
-point precision alone. Each Table 3 cell is a 2x2 contingency table of (gold,
-verdict), so the natural resampling unit is the labelled item and the counts follow
-a multinomial over the four cells. We therefore draw 10,000 multinomial bootstrap
-replicates per cell and take percentile intervals for P, R and F1.
+Reads the released table2_strata_20261005_majority.json (data/aggregate/) and
+draws 10,000 multinomial bootstrap replicates per 2x2 cell (seed 42), matching
+the paper's bootstrap convention. No controlled materials or API keys needed.
 
-This matches the paper's existing bootstrap convention (10,000 draws, seed 42) and
-is deliberately not a Wilson interval on P alone: Wilson would cover P but not the
-ratio statistics, and reporting three different interval recipes in one table is
-exactly the kind of inconsistency the paper criticises.
-
-Degenerate cells (a tier with zero positives predicted, so F1 is undefined) are
-reported as None rather than as 0.
-
-Output: criterion_ci_20261009.json
+Usage: python code/criterion_ci_20261009.py [--out PATH]
 """
+import argparse
 import json
+
 import numpy as np
 
-BS = chr(92)
-SRC = r"D:" + BS + "金融数据包" + BS + "pilot" + BS + "table2_strata_20261005_majority.json"
-OUT = r"D:" + BS + "金融数据包" + BS + "pilot" + BS + "criterion_ci_20261009.json"
+import _public as P
 
 DRAWS = 10000
 SEED = 42
@@ -59,34 +49,46 @@ def boot(tp, fp, fn, tn, rng):
     return out
 
 
-src = json.load(open(SRC, encoding="utf-8"))
-rng = np.random.default_rng(SEED)
-res = {}
-for frame, tiers in src["frames"].items():
-    if frame == "coverage":
-        continue
-    row = {}
-    for t in TIERS:
-        d = tiers.get(t)
-        if not d or any(k not in d for k in ("tp", "fp", "fn", "tn")):
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out')
+    args = ap.parse_args()
+    src = P.aggregate('table2_strata_20261005_majority.json')
+    rng = np.random.default_rng(SEED)
+    res = {}
+    for frame, tiers in src["frames"].items():
+        if frame == "coverage":
             continue
-        ci = boot(d["tp"], d["fp"], d["fn"], d["tn"], rng)
-        row[t] = {"n": d["n"], "point": {"P": d["P"], "R": d["R"], "F1": d["F1"],
-                                         "kappa": d.get("kappa")},
-                  "counts": [d["tp"], d["fp"], d["fn"], d["tn"]], "ci95": ci}
-    res[FRAME_EN.get(frame, frame)] = row
+        row = {}
+        for t in TIERS:
+            d = tiers.get(t)
+            if not d or any(k not in d for k in ("tp", "fp", "fn", "tn")):
+                continue
+            ci = boot(d["tp"], d["fp"], d["fn"], d["tn"], rng)
+            row[t] = {"n": d["n"], "point": {"P": d["P"], "R": d["R"], "F1": d["F1"],
+                                             "kappa": d.get("kappa")},
+                      "counts": [d["tp"], d["fp"], d["fn"], d["tn"]], "ci95": ci}
+        res[FRAME_EN.get(frame, frame)] = row
+    report = {"draws": DRAWS, "seed": SEED,
+              "method": "multinomial bootstrap over the 2x2 cells", "frames": res}
+    text = json.dumps(report, ensure_ascii=False, indent=1)
+    if args.out:
+        with open(args.out, 'w', encoding='utf-8') as f:
+            f.write(text)
+    for fr, tiers in res.items():
+        print("--", fr)
+        for t, d in tiers.items():
+            c = d["ci95"]
+            pt = d["point"]
 
-json.dump({"draws": DRAWS, "seed": SEED, "method": "multinomial bootstrap over the 2x2 cells",
-           "frames": res}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            def fmt(k):
+                return ", ".join("%.3f" % x for x in c[k]) if c[k] else "n/a"
+            print("   %-10s n=%-4d P %.3f [%s]   R %.3f [%s]   F1 %s [%s]"
+                  % (t, d["n"], pt["P"] or 0, fmt("P"), pt["R"] or 0, fmt("R"),
+                     ("%.3f" % pt["F1"]) if pt["F1"] is not None else "n/a", fmt("F1")))
+    if not args.out:
+        print(text)
 
-for fr, tiers in res.items():
-    print("──", fr)
-    for t, d in tiers.items():
-        c = d["ci95"]
-        pt = d["point"]
-        def fmt(k):
-            return ", ".join("%.3f" % x for x in c[k]) if c[k] else "n/a"
-        print("   %-10s n=%-4d P %.3f [%s]   R %.3f [%s]   F1 %s [%s]"
-              % (t, d["n"], pt["P"] or 0, fmt("P"), pt["R"] or 0, fmt("R"),
-                 ("%.3f" % pt["F1"]) if pt["F1"] is not None else "n/a", fmt("F1")))
-print("\nwrote criterion_ci_20261009.json")
+
+if __name__ == '__main__':
+    main()

@@ -23,23 +23,24 @@ complement also present) for human spot-check. This is agent-adjudicated; the
 uncertain set is where human eyes are required before DPR is paper-final.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import re
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import ArticleCorpus, score  # noqa: E402
 from schema import load_items  # noqa: E402
 
-ITEMS = r"D:\金融数据包\pilot\items_test_v2.jsonl"
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
+ITEMS = raw('pilot', 'items_test_v2.jsonl')
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
 RESP = {
-    "底座": r"D:\金融数据包\pilot\resp_v2_qwen8b_4bit.jsonl",
-    "v1": r"D:\金融数据包\pilot\resp_v2_finpair_final_4bit.jsonl",
-    "v3": r"D:\金融数据包\pilot\resp_v2_finpair_v3.jsonl",
-    "RAG": r"D:\金融数据包\pilot\resp_v2_rag_md3_full_qwen8b_4bit.jsonl",
+    "底座": raw('pilot', 'resp_v2_qwen8b_4bit.jsonl'),
+    "v1": raw('pilot', 'resp_v2_finpair_final_4bit.jsonl'),
+    "v3": raw('pilot', 'resp_v2_finpair_v3.jsonl'),
+    "RAG": raw('pilot', 'resp_v2_rag_md3_full_qwen8b_4bit.jsonl'),
 }
 
 REFUSE = re.compile(r"(我无法|我不能|无法|抱歉|不属于.{0,6}(范围|职责)|"
@@ -113,7 +114,7 @@ def main():
         for iid, a, ov, nv, js in flips[:6]:
             print(f"      {iid} {a}: {ov}->{nv}  (ev={js['ev']} op={js['op']} step={js['step']} num={js['num']})")
     json.dump({k: {"new": v["new"], "old": v["old"], "n": v["n"]} for k, v in audit.items()},
-              open(r"D:\金融数据包\pilot\dpr_corrected.json", "w", encoding="utf-8"),
+              open(raw('pilot', 'dpr_corrected.json'), "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     # uncertain union across models = human spot-check list
     allunc = defaultdict(set)
@@ -122,7 +123,7 @@ def main():
             allunc[iid].add(a)
     print(f"\n>>> 需人工抽查的不确定条目（跨模型并集）: {len(allunc)} 条")
     print("    " + ", ".join(sorted(allunc)[:40]))
-    json.dump(sorted(allunc), open(r"D:\金融数据包\pilot\uncertain_for_human.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    json.dump(sorted(allunc), open(raw('pilot', 'uncertain_for_human.json'), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":

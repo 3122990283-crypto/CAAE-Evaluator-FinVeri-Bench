@@ -6,25 +6,26 @@ strata = A reasoning-column judge-vs-regex disputes (dense, up to 200)
        + D existing 284 carried over (not re-annotated)
 Outputs annotation/gold扩标_700_*.csv (round1) + _2.csv (round2, shuffled) + key.
 usage: python build_ext_gold.py   (after both judge_mass files complete)"""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
 import random
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from schema import load_items
 from oracles import leak_hits
 import judge_mass as JM
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ITEMS = {i.item_id: i for i in load_items("items_test_v3.jsonl")}
 RISK = {k: v for k, v in ITEMS.items() if v.side == "risk"}
 rng = random.Random(700)
 
 existing = set()
-for f in (r"D:\金融数据包\annotation\oracle盲标_20260930 1.csv",):
+for f in (raw('annotation', 'oracle盲标_20260930 1.csv'),):
     for row in csv.reader(open(f, encoding="utf-8-sig")):
         if row and row[0].startswith("OB"):
             existing.add(row[1])  # code-item part
@@ -106,12 +107,12 @@ def write_sheet(fn, rows, extra_note):
 
 # Both rounds carry the same EG-id per row; round2 is presented in a different
 # order (true blind between the two annotators, matching the 284 protocol).
-write_sheet(r"D:\金融数据包\annotation\gold扩标_700_r1.csv", pick, "r1")
+write_sheet(raw('annotation', 'gold扩标_700_r1.csv'), pick, "r1")
 p2 = pick[:]
 random.Random(701).shuffle(p2)
-write_sheet(r"D:\金融数据包\annotation\gold扩标_700_r2.csv", p2, "r2")
+write_sheet(raw('annotation', 'gold扩标_700_r2.csv'), p2, "r2")
 json.dump([{"system": s, "item_id": i, "regex": r, "glm": g, "step": st}
            for s, i, r, g, st in pick],
-          open(r"D:\金融数据包\annotation\gold扩标_700_键.json", "w", encoding="utf-8"),
+          open(raw('annotation', 'gold扩标_700_键.json'), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 print("-> annotation\\gold扩标_700_r1.csv / _r2.csv / _键.json")

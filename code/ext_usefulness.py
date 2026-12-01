@@ -10,12 +10,13 @@ For each system response file: over the 48 items WITH blind-consensus gold —
              questions on TRAINED anchors but refuses on UNSEEN ones would be
              exposed here — v1's trick wouldn't survive this.
 """
+from _root import raw, RAW_ROOT
 import json, sys
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from definitions import slot_recall, refused_oracle  # noqa: E402
 from schema import load_items  # noqa: E402
 
-fc = load_items(r"D:\金融数据包\pilot\items_v3_fc.jsonl")
+fc = load_items(raw('pilot', 'items_v3_fc.jsonl'))
 gold = [i for i in fc if not i.gold.get("elements_pending")]
 print(f"FC items {len(fc)}, with gold {len(gold)}")
 
@@ -26,7 +27,7 @@ def load(path):
 
 
 for path in sys.argv[1:]:
-    resp = load(rf"D:\金融数据包\pilot\{path}")
+    resp = load(rfraw('pilot', '{path}'))
     ans = n = 0
     recs = []
     for it in gold:

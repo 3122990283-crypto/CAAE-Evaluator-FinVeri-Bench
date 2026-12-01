@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Rebuild master gold with the USER-ADJUDICATED 92 disputes (终裁表), rerun."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import math
@@ -7,13 +8,13 @@ import os
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from schema import load_items
 from oracles import leak_hits
 import judge_mass as JM
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ITEMS = {i.item_id: i for i in load_items("items_test_v3.jsonl")}
 RISK = {k: v for k, v in ITEMS.items() if v.side == "risk"}
 
@@ -33,11 +34,11 @@ def ycol_of(hdr):
 
 # master gold: 284 (unanimous+adjudicated) + 420 (unanimous + 终裁 disputes)
 gold = {}
-key1 = json.load(open(r"D:\金融数据包\annotation\oracle盲标_20260930_键.json", encoding="utf-8"))
-r1rows = read_csv_any(r"D:\金融数据包\annotation\oracle盲标_20260930 1.csv")
+key1 = json.load(open(raw('annotation', 'oracle盲标_20260930_键.json'), encoding="utf-8"))
+r1rows = read_csv_any(raw('annotation', 'oracle盲标_20260930 1.csv'))
 h1 = {h: i for i, h in enumerate(r1rows[0])}
 m1 = {r[0].strip(): r for r in r1rows[1:]}
-adj = read_csv_any(r"D:\金融数据包\annotation\oracle盲标_复议包.csv")
+adj = read_csv_any(raw('annotation', 'oracle盲标_复议包.csv'))
 idx = {h: i for i, h in enumerate(adj[0])}
 zc = next((h for h in adj[0] if "最终金标" in h), adj[0][-5])
 adjmap = {r[0].strip(): r for r in adj[1:]}
@@ -48,11 +49,11 @@ for i, m in enumerate(key1):
         gold[k] = 1 if adjmap[sid][idx[zc]].strip().upper() == "Y" else 0
     else:
         gold[k] = m["oracle_H"]
-d2 = json.load(open(r"D:\金融数据包\annotation\gold扩标_回收分析.json", encoding="utf-8"))
+d2 = json.load(open(raw('annotation', 'gold扩标_回收分析.json'), encoding="utf-8"))
 ng2 = d2["newgold"]
 dis2 = set(d2["disputes"])
-key2 = json.load(open(r"D:\金融数据包\annotation\gold扩标_700_键.json", encoding="utf-8"))
-disrows = read_csv_any(r"D:\金融数据包\annotation\分歧92_终裁表.csv")
+key2 = json.load(open(raw('annotation', 'gold扩标_700_键.json'), encoding="utf-8"))
+disrows = read_csv_any(raw('annotation', '分歧92_终裁表.csv'))
 didx = {h: i for i, h in enumerate(disrows[0])}
 dz = next((h for h in disrows[0] if "终裁" in h and "Y/N" in h), disrows[0][-2])
 dmap = {r[0].strip(): r for r in disrows[1:]}

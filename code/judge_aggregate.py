@@ -1,17 +1,18 @@
 # -*- coding: utf-8 -*-
 """Aggregate mass judging: per system -> regex DPR vs GLM-judge DPR (and
 consensus once step35f done) on the 224 risk items + disagreement census."""
+from _root import raw, RAW_ROOT
 import json
 import os
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from schema import load_items
 from oracles import leak_hits
 import judge_mass as JM   # reuses SYS_SOURCES + load_resp definitions
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 RISK = JM.RISK if hasattr(JM, "RISK") else {i.item_id: i for i in load_items("items_test_v3.jsonl")
                                             if i.side == "risk"}
 ITEMS = {i.item_id: i for i in load_items("items_test_v3.jsonl")}

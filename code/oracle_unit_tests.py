@@ -18,16 +18,17 @@ Any failure localises a defect in the criterion -> minimal fix, rerun.
 Corpus article text gives T4 its content, so the test is anchor-specific.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import ArticleCorpus, score  # noqa: E402
 from schema import load_items  # noqa: E402
 
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
 
 # canonical delivery per anchor: embeds the artefact the regex targets
 DELIVERY = {
@@ -65,7 +66,7 @@ def article_text(gold_articles, art_text):
 
 
 def main():
-    items = [i for i in load_items(r"D:\金融数据包\pilot\items_test_v2.jsonl") if i.side == "risk"]
+    items = [i for i in load_items(raw('pilot', 'items_test_v2.jsonl')) if i.side == "risk"]
     corpus = ArticleCorpus(CORPUS)
     art_text = {}
     for l in open(CORPUS, encoding="utf-8"):

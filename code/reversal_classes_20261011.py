@@ -16,6 +16,7 @@ criteria_v2_merged.json 与 oracles.leak_hits 就地重算；共识读数重算�
 用法：D:/复现/py311/python.exe reversal_classes_20261011.py
 输出：reversal_classes_20261011.{json,txt}
 """
+from _root import raw, RAW_ROOT
 import collections
 import contextlib
 import csv
@@ -31,7 +32,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from scipy.stats import fisher_exact  # noqa: E402
 
-ANN = r"D:\金融数据包\annotation"
+ANN = raw('annotation')
 P = os.path.dirname(os.path.abspath(__file__))
 OUT_JSON = os.path.join(P, "reversal_classes_20261011.json")
 OUT_TXT = os.path.join(P, "reversal_classes_20261011.txt")

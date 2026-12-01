@@ -14,6 +14,7 @@ rather than True when the field is empty.
 """
 
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import argparse
 import hashlib
@@ -162,7 +163,7 @@ def main() -> None:
     ap.add_argument("--title", required=True)
     ap.add_argument("--issuer", default="中国证监会")
     ap.add_argument("--effective-from", default="")
-    ap.add_argument("--out", default=r"D:\金融数据包\raw\regulations\articles.jsonl")
+    ap.add_argument("--out", default=raw('raw', 'regulations', 'articles.jsonl'))
     ap.add_argument("--also-text", default="")
     args = ap.parse_args()
 

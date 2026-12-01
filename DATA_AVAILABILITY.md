@@ -7,13 +7,15 @@ Paste the paragraph below into the manuscript "Data availability" section
 ---
 
 The evaluation items (identifiers, types, anchors and clause links), human gold labels,
-automated-judge labels, inclusion probabilities, clause metadata index, aggregate
-confusion / agreement / confidence-interval statistics, and the analysis scripts that
-support the findings of this study are openly available in the CAAE-Evaluator /
-FinVeri-Bench public release at https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench (version 1.0.0,
+automated-judge labels, per-item conjunctive verdict labels, inclusion probabilities,
+clause metadata index, aggregate confusion / agreement / confidence-interval statistics,
+and the analysis scripts that support the findings of this study are openly available in
+the CAAE-Evaluator / FinVeri-Bench public release at
+https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench (version 1.1.2,
 analysis versions 20261005_majority / 20261009 / 20261111 / 20261106), under CC-BY-4.0
-(data) and MIT (code). Statistical recomputation requires the per-item labels and
-model–item mappings provided therein; aggregate confusion counts alone cannot reproduce
+(data) and MIT (code). The released pure-label tables (frame_labels, mass_verdicts,
+item_h) allow the five named public scripts to recompute the reported statistics
+without controlled materials; aggregate confusion counts alone cannot reproduce
 all paired and ranking analyses. Re-reviewing frozen responses additionally requires the
 full judge prompts and reviewer versions (included in the code release), and regenerating
 responses requires the corresponding model weights or service endpoints. Risk items

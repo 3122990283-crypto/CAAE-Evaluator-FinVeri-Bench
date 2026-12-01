@@ -18,6 +18,7 @@ act 本身在复标里是"已判，供参考"，未重判，故 0→1 漏标不�
 用法：D:/复现/py311/python.exe cal700_rebuild_20261011.py
 输出：calib_gold_20261011_v3.{json,txt}
 """
+from _root import raw, RAW_ROOT
 import csv
 import io
 import json
@@ -30,7 +31,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from calib_gold_v2 import boot_ratio, cells, ratio_at, wilson, yn  # noqa: E402
 
-ANN = r"D:\金融数据包\annotation"
+ANN = raw('annotation')
 P = os.path.dirname(os.path.abspath(__file__))
 POOL = os.path.join(ANN, "校准盲标_700_送标.csv")
 POOL_KEY = os.path.join(ANN, "校准盲标_700_键.json")

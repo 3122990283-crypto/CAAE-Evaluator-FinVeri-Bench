@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Final adjudication analysis: oracle P/R/F1 vs the adjudicated gold standard
 (最终金标 column), plus confidence/agreement breakdowns."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import math
 import os
 from collections import Counter
 
-os.chdir(r"D:\金融数据包\annotation")
+os.chdir(raw('annotation'))
 rows = list(csv.reader(open("oracle盲标_复议包.csv", encoding="gb18030")))
 hdr = rows[0]
 idx = {h: i for i, h in enumerate(hdr)}

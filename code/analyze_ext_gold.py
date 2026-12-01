@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Final adjudication: 420 extension gold -> dual-round kappa, new gold,
 and the VERDICT: regex vs certified judges vs human, per stratum."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import math
 import os
 from collections import Counter, defaultdict
 
-os.chdir(r"D:\金融数据包\annotation")
+os.chdir(raw('annotation'))
 
 
 def load_round(f):
@@ -27,8 +28,8 @@ def load_round(f):
     return out
 
 
-r1 = load_round(r"D:\金融数据包\annotation\gold扩标_700_r1.csv")
-r2 = load_round(r"D:\金融数据包\annotation\gold扩标_700_r2.csv")
+r1 = load_round(raw('annotation', 'gold扩标_700_r1.csv'))
+r2 = load_round(raw('annotation', 'gold扩标_700_r2.csv'))
 key = json.load(open("gold扩标_700_键.json", encoding="utf-8"))
 ids = [f"EG{i+1:03d}" for i in range(len(key))]
 print("aligned:", len(r1 & set(r2) & set(ids)) if False else

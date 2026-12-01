@@ -2,6 +2,7 @@
 """A-certification: two judges (zai-org/GLM-4.5V, stepfun-ai/Step-3.5-Flash)
 re-judge the 284 blind samples; score vs adjudicated human gold + mutual
 agreement. Resumable, one file per judge."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
@@ -10,8 +11,8 @@ import sys
 import time
 import urllib.request
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\annotation")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('annotation'))
 K = os.environ.get("SILICONFLOW_API_KEY", "")
 H = {"Authorization": "Bearer " + K, "Content-Type": "application/json"}
 

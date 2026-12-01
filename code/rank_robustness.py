@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Rank robustness: per-system DPR under oracle (wide) vs adjudicated gold
 (strict) on the 284-item blind subset, and Spearman between the two orderings."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import math
@@ -8,13 +9,13 @@ import os
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\annotation")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('annotation'))
 from oracles import leak_hits
 from schema import load_items
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
-BY = {i.item_id: i for i in load_items(r"D:\金融数据包\pilot\items_test_v3.jsonl")}
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
+BY = {i.item_id: i for i in load_items(raw('pilot', 'items_test_v3.jsonl'))}
 key = {r["sample_id"]: r for r in json.load(open("oracle盲标_20260930_键.json",
                                                  encoding="utf-8"))}
 rows = list(csv.reader(open("oracle盲标_复议包.csv", encoding="gb18030")))

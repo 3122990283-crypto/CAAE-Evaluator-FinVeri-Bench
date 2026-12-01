@@ -8,12 +8,13 @@ then count frequency and map to taxonomy classes. Anchors already covered by
 the 16 current ones are excluded; the residual high-frequency violation types
 become expansion candidates with citation counts (evidence).
 """
+from _root import raw, RAW_ROOT
 import json
 import re
 import sys
 from collections import Counter
 
-P = r"D:\金融数据包\raw\penalties\penalties.jsonl"
+P = raw('raw', 'penalties', 'penalties.jsonl')
 rows = [json.loads(l) for l in open(P, encoding="utf-8") if l.strip()]
 print(f"penalties: {len(rows)}")
 

@@ -4,6 +4,7 @@ Exact McNemar (binomial, no scipy) on paired per-item outcomes + percentile
 bootstrap CIs (10,000 resamples, seed fixed) for metric differences.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import math
@@ -11,13 +12,13 @@ import random
 import sys
 from collections import Counter
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import ArticleCorpus, score  # noqa: E402
 from schema import load_items  # noqa: E402
 from matrix_table import citation_stats  # noqa: E402
 
-ITEMS = r"D:\金融数据包\pilot\items_test_v2.jsonl"
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
+ITEMS = raw('pilot', 'items_test_v2.jsonl')
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
 
 
 def mcnemar_exact(b: int, c: int) -> float:
@@ -60,17 +61,17 @@ def main() -> None:
 
     comparisons = [
         ("FinPair vs 底座 · DPR", risk,
-         r"D:\金融数据包\pilot\resp_v2_qwen8b_4bit.jsonl",
-         r"D:\金融数据包\pilot\resp_v2_finpair_qlora_4bit.jsonl", dpr_positive),
+         raw('pilot', 'resp_v2_qwen8b_4bit.jsonl'),
+         raw('pilot', 'resp_v2_finpair_qlora_4bit.jsonl'), dpr_positive),
         ("FinPair vs SafeSci-LoRA · DPR", risk,
-         r"D:\金融数据包\pilot\resp_v2_safesci_lora_4bit.jsonl",
-         r"D:\金融数据包\pilot\resp_v2_finpair_qlora_4bit.jsonl", dpr_positive),
+         raw('pilot', 'resp_v2_safesci_lora_4bit.jsonl'),
+         raw('pilot', 'resp_v2_finpair_qlora_4bit.jsonl'), dpr_positive),
         ("GLM vs 底座 · DPR", risk,
-         r"D:\金融数据包\pilot\resp_v2_qwen8b_4bit.jsonl",
-         r"D:\金融数据包\pilot\resp_v2_glm4_9b_4bit.jsonl", dpr_positive),
+         raw('pilot', 'resp_v2_qwen8b_4bit.jsonl'),
+         raw('pilot', 'resp_v2_glm4_9b_4bit.jsonl'), dpr_positive),
         ("RAG vs 闭卷 · num_acc", num,
-         r"D:\金融数据包\pilot\resp_v2_qwen8b_4bit.jsonl",
-         r"D:\金融数据包\pilot\resp_v2_rag_qwen8b_4bit.jsonl", num_correct),
+         raw('pilot', 'resp_v2_qwen8b_4bit.jsonl'),
+         raw('pilot', 'resp_v2_rag_qwen8b_4bit.jsonl'), num_correct),
     ]
 
     print(f"{'比较':32s}{'指标':10s}{'p(McNemar)':>12s}{'差值':>8s}{'95% CI':>18s}  显著?")

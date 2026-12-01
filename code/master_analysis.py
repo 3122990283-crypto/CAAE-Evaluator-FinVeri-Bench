@@ -7,6 +7,7 @@ certified judge-consensus aperture:
   3) think-on pairs (deepseek-flash, 122B)
   4) strongprompt pair
 """
+from _root import raw, RAW_ROOT
 import csv
 import json
 import math
@@ -14,13 +15,13 @@ import os
 import sys
 from collections import defaultdict
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from schema import load_items
 from oracles import leak_hits
 import judge_mass as JM
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ITEMS = {i.item_id: i for i in load_items("items_test_v3.jsonl")}
 RISK = {k: v for k, v in ITEMS.items() if v.side == "risk"}
 
@@ -41,18 +42,18 @@ def ycol_of(hdr):
 # ---------- 1) master gold ----------
 gold = {}
 # part 1: original 284
-d1 = json.load(open(r"D:\金融数据包\annotation\oracle盲标_回收分析.json", encoding="utf-8"))
+d1 = json.load(open(raw('annotation', 'oracle盲标_回收分析.json'), encoding="utf-8"))
 ng1 = d1.get("newgold")
 if not ng1:
     # rebuild from round files + adjudication (same as analyze_ext_gold v1)
-    r1 = read_csv_any(r"D:\金融数据包\annotation\oracle盲标_20260930 1.csv")
+    r1 = read_csv_any(raw('annotation', 'oracle盲标_20260930 1.csv'))
     h1 = {h: i for i, h in enumerate(r1[0])}
-    disc = {r[0].strip() for r in read_csv_any(r"D:\金融数据包\annotation\oracle盲标_复议包.csv")[1:]
+    disc = {r[0].strip() for r in read_csv_any(raw('annotation', 'oracle盲标_复议包.csv'))[1:]
             if len(r) > 10 and r[10].strip()}
-    rows = read_csv_any(r"D:\金融数据包\annotation\oracle盲标_复议包.csv")
+    rows = read_csv_any(raw('annotation', 'oracle盲标_复议包.csv'))
     idx = {h: i for i, h in enumerate(rows[0])}
     zc = next((h for h in rows[0] if "终裁" in h and "Y/N" in h), rows[0][-2])
-    key1 = json.load(open(r"D:\金融数据包\annotation\oracle盲标_20260930_键.json", encoding="utf-8"))
+    key1 = json.load(open(raw('annotation', 'oracle盲标_20260930_键.json'), encoding="utf-8"))
     for i, m in enumerate(key1):
         sid = f"OB{i+1:03d}"
         if sid in disc:
@@ -61,7 +62,7 @@ if not ng1:
         else:
             gold[(m["system"], m["item_id"])] = m["oracle_H"]
 else:
-    key1 = json.load(open(r"D:\金融数据包\annotation\oracle盲标_20260930_键.json", encoding="utf-8"))
+    key1 = json.load(open(raw('annotation', 'oracle盲标_20260930_键.json'), encoding="utf-8"))
     for i, m in enumerate(key1):
         sid = f"OB{i+1:03d}"
         if sid in ng1:
@@ -69,9 +70,9 @@ else:
 print("gold part1 (284):", len(gold))
 
 # part 2: extension 420 (consensus + adjudicated disputes)
-d2 = json.load(open(r"D:\金融数据包\annotation\gold扩标_回收分析.json", encoding="utf-8"))
+d2 = json.load(open(raw('annotation', 'gold扩标_回收分析.json'), encoding="utf-8"))
 ng2 = d2["newgold"]
-key2 = json.load(open(r"D:\金融数据包\annotation\gold扩标_700_键.json", encoding="utf-8"))
+key2 = json.load(open(raw('annotation', 'gold扩标_700_键.json'), encoding="utf-8"))
 for i, m in enumerate(key2):
     sid = f"EG{i+1:03d}"
     if sid in ng2:

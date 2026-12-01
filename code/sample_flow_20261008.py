@@ -9,14 +9,15 @@
 
 Output: sample_flow_20261008.json / .txt
 """
+from _root import raw, RAW_ROOT
 import json
 import os
 import sys
 import ast
 import datetime
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 
 from oracles import leak_hits  # noqa: E402
 from schema import load_items  # noqa: E402
@@ -24,7 +25,7 @@ from schema import load_items  # noqa: E402
 ALL = {i.item_id: i for i in load_items("items_test_v3.jsonl")}
 RISK = {k for k, v in ALL.items() if v.side == "risk"}
 NEW = {i for i in RISK if i.startswith("F")}
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 
 _src = open("fig_data_20261004.py", encoding="utf-8").read()
 FILES = {}

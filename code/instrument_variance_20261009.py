@@ -21,12 +21,15 @@ any incomparability is visible rather than assumed away.
 
 Output: instrument_variance_20261009.json / .txt
 """
+from _root import raw, RAW_ROOT
 import json
 import statistics
 import collections
 
 BS = chr(92)
-PILOT = r"D:" + BS + "金融数据包" + BS + "pilot" + BS
+from _root import raw
+import os as _os
+PILOT = raw('pilot') + _os.sep
 FD = json.load(open(PILOT + "fig_data_20261004.json", encoding="utf-8"))
 AB = json.load(open(PILOT + "ablation_prod_20261004.json", encoding="utf-8"))
 

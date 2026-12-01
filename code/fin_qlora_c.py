@@ -9,6 +9,7 @@ needed for cross-template robustness:
     Mistral-Nemo's tokenizer.json.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import argparse
 import json
@@ -42,7 +43,7 @@ def render(tok, messages):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=r"D:\金融数据包\pilot\fintrain_v3.jsonl")
+    ap.add_argument("--data", default=raw('pilot', 'fintrain_v3.jsonl'))
     ap.add_argument("--model", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--epochs", type=float, default=3.0)

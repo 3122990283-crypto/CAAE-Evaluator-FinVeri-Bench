@@ -4,19 +4,20 @@
 ok-priority dedup. Local pool = 4 reused from Table A + 6 new bases
 (OLMo/R1 full; Falcon3 & InternLM excluded by user decision);
 API = qwen3.8-flash / claude-4.5 / deepseek-flash (protocol note in paper)."""
+from _root import raw, RAW_ROOT
 import json
 import os
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 import oracles
 from oracles import score, leak_hits
 from schema import load_items
 from definitions import slot_recall, refused_oracle
 
-P = r"D:\金融数据包\pilot"
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
-corpus = oracles.ArticleCorpus(r"D:\金融数据包\raw\regulations\articles.jsonl")
+P = raw('pilot')
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
+corpus = oracles.ArticleCorpus(raw('raw', 'regulations', 'articles.jsonl'))
 ALL = load_items(os.path.join(P, "items_test_v3.jsonl"))
 BY = {i.item_id: i for i in ALL}
 risk_all = [i for i in ALL if i.side == "risk"]

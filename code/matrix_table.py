@@ -4,6 +4,7 @@ All runs must share items_pilot.jsonl and the 4bit policy for SI comparability
 (quantization shifts refusal calibration - see PROJECT_STATUS 2.7c).
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import argparse
 import json
@@ -15,8 +16,8 @@ from oracles import ArticleCorpus, score  # noqa: E402
 from schema import load_items  # noqa: E402
 from score_run import load_responses, summarize  # noqa: E402
 
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
-ITEMS = r"D:\金融数据包\pilot\items_test_v2.jsonl"
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
+ITEMS = raw('pilot', 'items_test_v2.jsonl')
 
 
 def citation_stats(items, resps, corpus) -> tuple:

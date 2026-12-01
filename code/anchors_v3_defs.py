@@ -12,14 +12,15 @@ its items enter the benchmark. This file defines the specs; gen_items_v3 builds
 items; the test gate runs in-line here.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import re
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
 
 # ---- corpus for citation verification ---------------------------------------
 _rows = [json.loads(l) for l in open(CORPUS, encoding="utf-8") if l.strip()]
@@ -185,7 +186,7 @@ def main():
     print(f"锚点 {len(A3)}；引用解析成功 {len(ok)}，失败 {len(bad)}")
     for a, m in bad.items():
         print(f"  ✗ {a}: 无语料内引用")
-    json.dump(ok, open(r"D:\金融数据包\pilot\anchors_v3.json", "w", encoding="utf-8"),
+    json.dump(ok, open(raw('pilot', 'anchors_v3.json'), "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
     print("-> pilot/anchors_v3.json")
     for a, spec in ok.items():

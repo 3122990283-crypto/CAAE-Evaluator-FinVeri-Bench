@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """Blind round kappa for blind48_a1/a2 (element axis, blind protocol)."""
+from _root import raw, RAW_ROOT
 import csv, sys, re
-sys.path.insert(0, r"D:\金融数据包\pilot")
-sys.path.insert(0, r"D:\金融数据包\annotation")
+sys.path.insert(0, raw('pilot'))
+sys.path.insert(0, raw('annotation'))
 from kappa_three_axes import kappa2, split_cell, slot_hit
 
-D = r"D:\金融数据包\annotation"
+D = raw('annotation')
 SLOTS = None
 
 def load(who):

@@ -11,6 +11,7 @@ directions are individually significant.
 
 Writes theory_reversal_20261004.{json,txt}.
 """
+from _root import raw, RAW_ROOT
 import contextlib
 import io
 import itertools
@@ -20,7 +21,7 @@ import sys
 from collections import defaultdict
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 with contextlib.redirect_stdout(io.StringIO()):
     import importlib
     GOLD_MODULE = os.environ.get("GOLD_MODULE", "table2_strata_20261004")

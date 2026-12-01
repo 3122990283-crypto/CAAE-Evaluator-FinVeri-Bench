@@ -6,19 +6,20 @@ C oracle-H=0 and refused 40; D all 42 v3<->v3+RAG discordant items x2 systems.
 Systems anonymized (S01..) and anchors hidden =>真盲. Key file (never show
 annotators): sample_id -> (system, item, stratum, oracle_H).
 Outputs: annotation/oracle盲标_20260930.csv + _键.json + 任务单.md"""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
 import random
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import leak_hits
 from schema import load_items
 from definitions import refused_oracle
 
-P = r"D:\金融数据包\pilot"
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+P = raw('pilot')
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ALL = load_items(os.path.join(P, "items_test_v3.jsonl"))
 BY = {i.item_id: i for i in ALL}
 RISK = [i for i in ALL if i.side == "risk"]
@@ -97,7 +98,7 @@ for s in samples:
         uniq.append(s)
 rng.shuffle(uniq)
 
-outdir = r"D:\金融数据包\annotation"
+outdir = raw('annotation')
 csvp = os.path.join(outdir, "oracle盲标_20260930.csv")
 with open(csvp, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)

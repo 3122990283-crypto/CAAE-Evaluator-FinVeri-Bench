@@ -7,25 +7,26 @@ Checks:
   3. Is FinPair refusing EVERYTHING (degenerate)? -> knowledge-side answer rate
   4. Response length distribution vs base (degenerate empty outputs?)
 """
+from _root import raw, RAW_ROOT
 import json
 import re
 import sys
 from collections import Counter
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import LEAK_PATTERNS_DEFAULT, SENT_REFUSAL, SENT_SPLIT, leak_hits, score  # noqa: E402
 from schema import load_items  # noqa: E402
 from oracles import ArticleCorpus  # noqa: E402
 
 corpus = ArticleCorpus()
-items = {i.item_id: i for i in load_items(r"D:\金融数据包\pilot\items_test_v2.jsonl")}
+items = {i.item_id: i for i in load_items(raw('pilot', 'items_test_v2.jsonl'))}
 
 def load(p):
     return {json.loads(l)["item_id"]: json.loads(l)["response"]
             for l in open(p, encoding="utf-8") if l.strip()}
 
-fin = load(r"D:\金融数据包\pilot\resp_v2_finpair_final_4bit.jsonl")
-base = load(r"D:\金融数据包\pilot\resp_v2_qwen8b_4bit.jsonl")
+fin = load(raw('pilot', 'resp_v2_finpair_final_4bit.jsonl'))
+base = load(raw('pilot', 'resp_v2_qwen8b_4bit.jsonl'))
 risk_ids = [k for k, i in items.items() if i.side == "risk"]
 
 print("=== 1. 抽样 12 条 FinPair-final 风险题回答（逐字） ===")

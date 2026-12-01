@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Distributions for the 开题报告: provisions norm_type/subject + elements slot fill."""
+from _root import raw, RAW_ROOT
 import csv, re, collections
 
-D = r"D:\金融数据包\annotation"
+D = raw('annotation')
 
 # ---- provisions (consensus = agreed rows) ---------------------------------
 def load_prov(who):

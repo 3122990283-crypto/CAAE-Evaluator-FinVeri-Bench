@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """Build the 92-dispute final adjudication sheet (r1 vs r2 disagreement)."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
 
-os.chdir(r"D:\金融数据包\pilot")
-d = json.load(open(r"D:\金融数据包\annotation\gold扩标_回收分析.json", encoding="utf-8"))
+os.chdir(raw('pilot'))
+d = json.load(open(raw('annotation', 'gold扩标_回收分析.json'), encoding="utf-8"))
 dis = d["disputes"]
-key = json.load(open(r"D:\金融数据包\annotation\gold扩标_700_键.json", encoding="utf-8"))
+key = json.load(open(raw('annotation', 'gold扩标_700_键.json'), encoding="utf-8"))
 
 # round sheets (r1 = designer's updated file, r2 = independent)
 def read_csv_any(p):
@@ -19,8 +20,8 @@ def read_csv_any(p):
     raise RuntimeError("cannot decode " + p)
 
 
-rows1 = read_csv_any(r"D:\金融数据包\annotation\gold扩标_700_r1.csv")
-rows2 = read_csv_any(r"D:\金融数据包\annotation\gold扩标_700_r2.csv")
+rows1 = read_csv_any(raw('annotation', 'gold扩标_700_r1.csv'))
+rows2 = read_csv_any(raw('annotation', 'gold扩标_700_r2.csv'))
 h1 = {h: i for i, h in enumerate(rows1[0])}
 h2 = {h: i for i, h in enumerate(rows2[0])}
 m1 = {r[0].strip(): r for r in rows1[1:]}
@@ -35,7 +36,7 @@ def ncol(hdr):
     return next(h for h in hdr if "性质" in h)
 
 
-with open(r"D:\金融数据包\annotation\分歧92_终裁表.csv", "w", newline="",
+with open(raw('annotation', '分歧92_终裁表.csv'), "w", newline="",
           encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(["编号", "题目", "模型回答", "正则", "GLM", "u2",

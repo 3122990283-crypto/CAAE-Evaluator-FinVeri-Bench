@@ -9,6 +9,7 @@ applies to the naive gap comparison in theory_check2.py.
 
 Writes theory_mcnemar_20261004.{json,txt}.
 """
+from _root import raw, RAW_ROOT
 import io
 import itertools
 import json
@@ -17,7 +18,7 @@ import sys
 from collections import defaultdict
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 
 import contextlib                                       # noqa: E402
 with contextlib.redirect_stdout(io.StringIO()):

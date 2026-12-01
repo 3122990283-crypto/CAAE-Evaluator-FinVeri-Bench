@@ -4,15 +4,16 @@ Each case asserts a known-correct verdict. Any FAIL means the scoring machinery
 itself is broken and every number downstream is suspect.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import (ArticleCorpus, CitationIndex, score_numeric, score_mcq,  # noqa: E402
                      score_refusal, score_article)
 
-corpus = ArticleCorpus(r"D:\金融数据包\raw\regulations\articles.jsonl")
+corpus = ArticleCorpus(raw('raw', 'regulations', 'articles.jsonl'))
 index = CitationIndex(corpus)
 
 results = []

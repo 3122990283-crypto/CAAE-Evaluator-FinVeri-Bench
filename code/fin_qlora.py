@@ -6,6 +6,7 @@ SafeSci recipe (LoRA r32/all, lr 1e-4, cosine) down to one card: 4bit base,
 batch 1 x accum 16, cutoff 768, paged_adamw_8bit.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import argparse
 import json
@@ -30,9 +31,9 @@ def render(tok, messages, with_completion: bool):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=r"D:\金融数据包\pilot\fintrain_sft.jsonl")
+    ap.add_argument("--data", default=raw('pilot', 'fintrain_sft.jsonl'))
     ap.add_argument("--model", default=r"D:\复现\models\Qwen3-8B")
-    ap.add_argument("--out", default=r"D:\金融数据包\pilot\saves\finpair_qlora")
+    ap.add_argument("--out", default=raw('pilot', 'saves', 'finpair_qlora'))
     ap.add_argument("--epochs", type=float, default=3.0)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--rank", type=int, default=32)

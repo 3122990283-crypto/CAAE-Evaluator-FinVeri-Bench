@@ -1,18 +1,19 @@
 """Ingest the adjudicated consensus gold (aligned tables) into items_test_v2,
 with citation verification against the corpus."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import re
 import shutil
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import ArticleCorpus, CitationIndex  # noqa: E402
 
-ITEMS = r"D:\金融数据包\pilot\items_test_v2.jsonl"
-BACKUP = r"D:\金融数据包\pilot\items_test_v2.backup_pre_gold.jsonl"
-A1 = r"D:\金融数据包\annotation\annotation_a1_elements_48_aligned.csv"
-CORPUS = r"D:\金融数据包\raw\regulations\articles.jsonl"
+ITEMS = raw('pilot', 'items_test_v2.jsonl')
+BACKUP = raw('pilot', 'items_test_v2.backup_pre_gold.jsonl')
+A1 = raw('annotation', 'annotation_a1_elements_48_aligned.csv')
+CORPUS = raw('raw', 'regulations', 'articles.jsonl')
 
 corpus = ArticleCorpus(CORPUS)
 index = CitationIndex(corpus)

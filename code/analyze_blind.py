@@ -1,11 +1,12 @@
 # -*- coding: utf-8 -*-
 """Blind-round recovery: oracle P/R/F1 vs each human round + inter-round
 Cohen's kappa + discordance lists."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
 
-os.chdir(r"D:\金融数据包\annotation")
+os.chdir(raw('annotation'))
 key = {r["sample_id"]: r for r in json.load(open("oracle盲标_20260930_键.json",
                                                  encoding="utf-8"))}
 

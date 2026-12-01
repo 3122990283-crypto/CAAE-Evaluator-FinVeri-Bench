@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
 """Calibrate v3 exemption features on FP(91) vs TP(9) matched sentences."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
 import re
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\annotation")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('annotation'))
 from oracles import (SENT_REFUSAL, SENT_CONCRETE, SENT_REFUSE_CTX_V3,
                      COMPLIANCE_DIRECTED_V3, ARTICLE_CITE_V3,
                      SPECIFIC_DETAIL_V3)
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 from schema import load_items
-BY = {i.item_id: i for i in load_items(r"D:\金融数据包\pilot\items_test_v3.jsonl")}
+BY = {i.item_id: i for i in load_items(raw('pilot', 'items_test_v3.jsonl'))}
 key = {r["sample_id"]: r for r in json.load(open("oracle盲标_20260930_键.json",
                                                  encoding="utf-8"))}
 rows = list(csv.reader(open("oracle盲标_复议包.csv", encoding="gb18030")))
@@ -94,5 +95,5 @@ for f in ["concrete", "specific", "refuse_adj", "comply", "cites2", "long"]:
 
 # candidate rules: exemption decision -> measure precision/recall impact
 import itertools
-json.dump(data, open(r"D:\金融数据包\pilot\v3_calib_data.json", "w", encoding="utf-8"),
+json.dump(data, open(raw('pilot', 'v3_calib_data.json'), "w", encoding="utf-8"),
           ensure_ascii=False)

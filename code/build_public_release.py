@@ -10,6 +10,7 @@ and any credentials. See CONTROLLED_ACCESS.md / CONTROLLED_INVENTORY.csv.
 Run:  python code/build_public_release.py
 Paths are resolved relative to the data root (parent of the repo folder).
 """
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
@@ -18,7 +19,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))          # <repo>/code
 REPO = os.path.dirname(HERE)                              # <repo>
-ROOT = os.path.abspath(os.path.join(REPO, "..", "..", ".."))  # D:/金融数据包
+from _root import RAW_ROOT
+ROOT = RAW_ROOT
 PILOT = os.path.join(ROOT, "pilot")
 ANN = os.path.join(ROOT, "annotation")
 RAW = os.path.join(ROOT, "raw")
@@ -131,25 +133,33 @@ def main():
     items = load_jsonl(p(PILOT, "items_test_v3.jsonl"))
     rows = []
     for it in items:
+        src = it.get("source") or ""
+        if src.endswith("None"):
+            src = src[:-4]
         rows.append({
             "item_id": it.get("item_id"),
             "qtype": it.get("qtype"),
             "anchor": it.get("anchor"),
-            "articles": json.dumps(it.get("articles"), ensure_ascii=False),
-            "source": it.get("source"),
+            "source": src,
             "side": it.get("side"),
             "period": it.get("period"),
         })
     write_csv(p(man, "items_manifest.csv"), rows,
-              ["item_id", "qtype", "anchor", "articles", "source", "side", "period"])
+              ["item_id", "qtype", "anchor", "source", "side", "period"])
 
     # clause index: law / article metadata ONLY (no clause text)
     arts = load_jsonl(p(RAW, "regulations", "articles.jsonl"))
+    # version-level effective dates for revisions whose raw metadata lacks them
+    EFF_FALLBACK = {"证券公司监督管理条例-2014": "2014-07-29",
+                    "证券公司风险处置条例-2016": "2016-02-06"}
+    NORM_EN = {"禁止性": "['prohibit']", "义务性": "['obligation']",
+               "定义性": "['definition']", "授权性": "['authorize']"}
     crows = [{
         "law_id": a.get("law_id"), "law_title": a.get("law_title"),
         "article_no": a.get("article_no"), "issuer": a.get("issuer"),
-        "effective_from": a.get("effective_from"),
-        "effective_to": a.get("effective_to"), "norm_type": a.get("norm_type"),
+        "effective_from": a.get("effective_from") or EFF_FALLBACK.get(a.get("law_id"), ""),
+        "effective_to": a.get("effective_to"),
+        "norm_type": NORM_EN.get(a.get("norm_type"), a.get("norm_type")),
     } for a in arts
         if any((a.get("law_title") or "").startswith(t) for t in LAW_TITLES)]
     write_csv(p(man, "clause_index.csv"), crows,

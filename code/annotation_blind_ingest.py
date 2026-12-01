@@ -6,9 +6,10 @@ INTERSECTION only; items whose article intersection is empty or with >=4 slot
 disagreements are NOT finalized — listed in a 分歧表 for the two annotators to
 confer (blind macro kappa was weak, so we do not silently pick sides).
 """
+from _root import raw, RAW_ROOT
 import csv, json, re, sys
 
-D = r"D:\金融数据包\annotation"
+D = raw('annotation')
 SLOTS = ["S1_确认与计量", "S2_时点与期间归属", "S3_审议程序",
          "S4a_披露事项与对象", "S4b_方法与关键假设", "S4c_金额与期间影响",
          "S4d_原因与风险提示", "S5_披露时限与起算点", "S6_量化门槛与强制性",
@@ -57,7 +58,7 @@ for i in ids:
 
 # corpus-verify consensus articles
 art_text = {}
-for l in open(r"D:\金融数据包\raw\regulations\articles.jsonl", encoding="utf-8"):
+for l in open(raw('raw', 'regulations', 'articles.jsonl'), encoding="utf-8"):
     if l.strip():
         r = json.loads(l)
         art_text[(r["law_title"], r["article_no"])] = True
@@ -78,7 +79,7 @@ with open(rf"{D}\blind48_分歧表_待合议.csv", "w", newline="", encoding="ut
         w.writerow(d)
 
 # write gold into items_v3_new.jsonl (only consensus items; disputed stay pending)
-path = r"D:\金融数据包\pilot\items_v3_new.jsonl"
+path = raw('pilot', 'items_v3_new.jsonl')
 rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
 n_ing = 0
 for r in rows:

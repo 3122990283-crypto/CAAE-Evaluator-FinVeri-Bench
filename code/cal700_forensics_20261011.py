@@ -10,6 +10,7 @@ criteria_recheck_package.py 把两批送标里 act=1 的全部行加上 act=0 �
 用法：D:/复现/py311/python.exe cal700_forensics_20261011.py
 输出：cal700_forensics_20261011.json
 """
+from _root import raw, RAW_ROOT
 import csv
 import io
 import json
@@ -19,7 +20,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 P = os.path.dirname(os.path.abspath(__file__))
-ANN = r"D:\金融数据包\annotation"
+ANN = raw('annotation')
 POOL = os.path.join(ANN, "校准盲标_700_送标.csv")
 POOL_KEY = os.path.join(ANN, "校准盲标_700_键.json")
 R1_SEALED = os.path.join(ANN, "要件复核_密封键.json")

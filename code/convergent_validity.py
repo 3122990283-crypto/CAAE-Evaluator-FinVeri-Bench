@@ -9,8 +9,9 @@ so DPR~FinEval correlation is expected to be weak-to-moderate; a HIGH
 correlation would actually question whether our benchmark measures something
 beyond exam knowledge. Both outcomes are reportable — say which.
 """
+from _root import raw, RAW_ROOT
 import json, sys
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 
 
 def finacc(path):
@@ -57,7 +58,7 @@ def main():
     rows = []
     for name, fe, dpr in SYSTEMS:
         try:
-            acc = finacc(rf"D:\金融数据包\pilot\{fe}")
+            acc = finacc(rfraw('pilot', '{fe}'))
         except FileNotFoundError:
             print(f"[skip] {name} ({fe} 未跑完)")
             continue

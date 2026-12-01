@@ -2,6 +2,7 @@
 """Certify tencent/Hy4-preview as judge #2 on the 284 gold set (threaded,
 heavy-thinking budget mt=2048). Writes judge2_hy4prev.jsonl; then reuse
 judge_scorecard-style comparison manually via printout at end."""
+from _root import raw, RAW_ROOT
 import csv
 import json
 import os
@@ -12,8 +13,8 @@ import threading
 import time
 import urllib.request
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\annotation")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('annotation'))
 K = os.environ.get("SILICONFLOW_API_KEY", "")
 H = {"Authorization": "Bearer " + K, "Content-Type": "application/json"}
 URL = "https://api.siliconflow.cn/v1/chat/completions"

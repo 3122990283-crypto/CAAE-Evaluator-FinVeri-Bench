@@ -14,6 +14,7 @@ v2 按真值条件重算，并把金标漏报情景作为单列敏感性写出�
 用法：D:/复现/py311/python.exe calib_gold_v2.py
 输出：calib_gold_20261006.{json,txt}
 """
+from _root import raw, RAW_ROOT
 import csv
 import io
 import json
@@ -25,7 +26,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 P = os.path.dirname(os.path.abspath(__file__))
-ANN = r"D:\金融数据包\annotation"
+ANN = raw('annotation')
 SHEET = os.path.join(ANN, "校准盲标_700_送标.csv")
 KEY = os.path.join(ANN, "校准盲标_700_键.json")
 RECHECK2 = os.path.join(P, "criteria_recheck2_score_20261006.json")

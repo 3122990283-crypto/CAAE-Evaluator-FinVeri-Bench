@@ -5,17 +5,18 @@ Qwen + Llama + Table-C phase-2 families. Also per-family direction table and
 a heterogeneity note. Run after table_c_phase2.py completes.
 usage: python pooled_mcnemar.py
 """
+from _root import raw, RAW_ROOT
 import json
 import math
 import os
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
-os.chdir(r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
+os.chdir(raw('pilot'))
 from oracles import leak_hits
 from schema import load_items
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
 ALL = load_items("items_test_v3.jsonl")
 MAIN = [i for i in ALL if i.side == "risk" and not i.item_id.startswith("F")]
 

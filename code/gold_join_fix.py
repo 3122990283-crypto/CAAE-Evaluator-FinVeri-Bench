@@ -11,6 +11,7 @@
 
 输出：gold_join_fix_20261004.json / .txt
 """
+from _root import raw, RAW_ROOT
 import contextlib
 import csv
 import io
@@ -22,8 +23,8 @@ import sys
 import collections
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
-P = r"D:\金融数据包\pilot"
-ANN = r"D:\金融数据包\annotation"
+P = raw('pilot')
+ANN = raw('annotation')
 sys.path.insert(0, P)
 
 from sysname_alias import ALIAS  # noqa: E402  单一事实源，与数据层共用

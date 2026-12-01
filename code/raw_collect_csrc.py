@@ -11,6 +11,7 @@ Provide the 令 pages with --pages; find them from a CSRC listing page with
 """
 
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import argparse
 import hashlib
@@ -66,7 +67,7 @@ def attachments(page_url: str, html: str) -> list:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=r"D:\金融数据包\raw\regulations")
+    ap.add_argument("--out", default=raw('raw', 'regulations'))
     ap.add_argument("--pages", nargs="*", default=[])
     ap.add_argument("--from-listing", default="", help="CSRC page to harvest 令 links from")
     ap.add_argument("--limit", type=int, default=20)

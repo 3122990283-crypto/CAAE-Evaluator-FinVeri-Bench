@@ -10,12 +10,13 @@ the <refuse> tag (v3 emits plain prose refusals). Two failure modes to rule out:
 Cross-check the regex against an independent template fingerprint.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import re
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 from oracles import REFUSAL_STRICT, parse_tags  # noqa: E402
 
 REFUSAL_MARKS = [

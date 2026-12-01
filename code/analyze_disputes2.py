@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
+from _root import raw, RAW_ROOT
 import json
 import os
 
-os.chdir(r"D:\金融数据包\annotation")
+os.chdir(raw('annotation'))
 d = json.load(open("gold扩标_回收分析.json", encoding="utf-8"))
 ng = d["newgold"]
 key = json.load(open("gold扩标_700_键.json", encoding="utf-8"))

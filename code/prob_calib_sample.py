@@ -21,6 +21,7 @@
       annotation/校准盲标_700_送标.csv（GB18030，交标注人）；
       annotation/校准盲标_700_键.json（盲编号→系统/题目/入样概率，密封）。
 """
+from _root import raw, RAW_ROOT
 import collections
 import csv
 import io
@@ -33,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 P = os.path.dirname(os.path.abspath(__file__))
-ANN = r"D:\金融数据包\annotation"
+ANN = raw('annotation')
 os.chdir(P)
 
 from sysname_alias import ALIAS  # noqa: E402

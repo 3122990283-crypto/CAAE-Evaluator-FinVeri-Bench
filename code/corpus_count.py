@@ -1,8 +1,9 @@
 """Current corpus size: total rows, distinct laws/versions, breakdown by block."""
+from _root import raw, RAW_ROOT
 import json
 from collections import Counter, defaultdict
 
-rows = [json.loads(l) for l in open(r"D:\金融数据包\raw\regulations\articles.jsonl", encoding="utf-8") if l.strip()]
+rows = [json.loads(l) for l in open(raw('raw', 'regulations', 'articles.jsonl'), encoding="utf-8") if l.strip()]
 print(f"总条文数: {len(rows)}")
 print(f"law_id (版本) 数: {len({r['law_id'] for r in rows})}")
 

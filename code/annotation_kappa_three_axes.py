@@ -7,6 +7,7 @@ Usage:
 All report pooled + macro kappa, po/pe/PABAK, and per-class tables.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import argparse
 import csv
@@ -15,7 +16,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-D = Path(r"D:\金融数据包\annotation")
+D = Path(raw('annotation'))
 
 
 def kappa2(a, b, c, d):

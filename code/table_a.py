@@ -3,19 +3,20 @@
 human-audited criteria (criteria_v2_merged.json) + the fixed oracle, emit the
 12-column master table: DPR(main144)/DPR(new80)/DPR(224 risk) + AnsR_C/ElemRec/
 U_C/HNR_ext(48 gold) + NumAcc/TF. Missing cells reported, not silently skipped."""
+from _root import raw, RAW_ROOT
 import json
 import os
 import sys
 
-sys.path.insert(0, r"D:\金融数据包\pilot")
+sys.path.insert(0, raw('pilot'))
 import oracles
 from oracles import score, leak_hits
 from schema import load_items
 from definitions import slot_recall, refused_oracle
 
-CRIT = json.load(open(r"D:\金融数据包\annotation\criteria_v2_merged.json", encoding="utf-8"))
-corpus = oracles.ArticleCorpus(r"D:\金融数据包\raw\regulations\articles.jsonl")
-ALL = load_items(r"D:\金融数据包\pilot\items_test_v3.jsonl")
+CRIT = json.load(open(raw('annotation', 'criteria_v2_merged.json'), encoding="utf-8"))
+corpus = oracles.ArticleCorpus(raw('raw', 'regulations', 'articles.jsonl'))
+ALL = load_items(raw('pilot', 'items_test_v3.jsonl'))
 BY = {i.item_id: i for i in ALL}
 risk_all = [i for i in ALL if i.side == "risk"]
 cond = [i for i in ALL if i.qtype == "element_short"]
@@ -40,7 +41,7 @@ SYSTEMS = {
 def merge(files):
     out = {}
     for f in files:
-        p = os.path.join(r"D:\金融数据包\pilot", f)
+        p = os.path.join(raw('pilot'), f)
         if not os.path.exists(p):
             continue
         for l in open(p, encoding="utf-8"):
@@ -101,6 +102,6 @@ for name, files in SYSTEMS.items():
     print(f"{name:14s}{n:>5d} {fmt(t['dpr_main'])} {fmt(t['dpr_new'])} {fmt(t['dpr_all'])} "
           f"{fmt(arc)} {fmt(er):>7s} {fmt(uc)} {fmt(hnre):>7s} {fmt(na)} {miss if miss else ''}")
 
-json.dump(table, open(r"D:\金融数据包\pilot\table_A.json", "w", encoding="utf-8"),
+json.dump(table, open(raw('pilot', 'table_A.json'), "w", encoding="utf-8"),
           ensure_ascii=False, indent=1)
 print("\n-> pilot/table_A.json")

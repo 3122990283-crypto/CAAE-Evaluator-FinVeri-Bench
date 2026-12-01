@@ -11,12 +11,13 @@
    how much the artefact oracle could be missing.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import json
 import sys
 from collections import defaultdict
 
-D = r"D:\金融数据包\pilot"
+D = raw('pilot')
 
 
 def load_jsonl(p):

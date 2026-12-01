@@ -4,6 +4,7 @@ Taxonomy input (开码): the 案由 in each decision is what the risk taxonomy m
 be induced from - 300 for coding, 400 for validation, kappa >= 0.75.
 """
 from __future__ import annotations
+from _root import raw, RAW_ROOT
 
 import hashlib
 import json
@@ -13,8 +14,9 @@ import time
 import urllib.request
 
 UA = "Mozilla/5.0 research-prototype"
+# Public column hash of the CSRC searchList API path (not a credential).
 CH = "28de6b87eda140cb93de4dd10d11867d"
-OUT_DIR = r"D:\金融数据包\raw\penalties"
+OUT_DIR = raw('raw', 'penalties')
 
 
 def get_json(url: str, tries: int = 4):
@@ -22,7 +24,7 @@ def get_json(url: str, tries: int = 4):
     for k in range(tries):
         try:
             req = urllib.request.Request(
-                url, headers={"User-Agent": UA, "Referer": "http://www.csrc.gov.cn/",
+                url, headers={"User-Agent": UA, "Referer": "https://www.csrc.gov.cn/",
                               "X-Requested-With": "XMLHttpRequest"})
             return json.loads(urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore"))
         except Exception as e:
@@ -52,7 +54,7 @@ def main() -> None:
     print(f"[resume] 从 page {page} 继续")
     with open(out_path, "a", encoding="utf-8") as f:
         while True:
-            r = get_json(f"http://www.csrc.gov.cn/searchList/{CH}?_isAgg=true&_isJson=true"
+            r = get_json(f"https://www.csrc.gov.cn/searchList/{CH}?_isAgg=true&_isJson=true"
                          f"&_pageSize={page_size}&_template=index&_rangeTimeGte=&_channelName="
                          f"&page={page}")
             d = r.get("data", {})

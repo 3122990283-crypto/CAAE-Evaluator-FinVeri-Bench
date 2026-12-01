@@ -5,13 +5,14 @@ Stage 2: bf16 (fp16, CPU-offload) FULL 443 x {base, v3}.
 Run after the GPU is free; fully resumable per stage (run_local skips done ids).
     D:\复现\py311\python.exe run_sensitivity.py
 """
+from _root import raw, RAW_ROOT
 import json
 import os
 import random
 import subprocess
 import sys
 
-P = r"D:\金融数据包\pilot"
+P = raw('pilot')
 PY = r"D:\复现\py311\python.exe"
 MODEL = r"D:\复现\models\Qwen3-8B"
 ADAPTER = os.path.join(P, "saves", "finpair_v3")
