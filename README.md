@@ -71,6 +71,7 @@ environment variables if you re-run live judging. Do not commit `.env` or key fi
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). If you use this release, please cite the manuscript and this repository.
+Frozen version for reproducibility: **v1.0.0** — https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.0.0
 
 ## Contact
 
