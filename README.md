@@ -23,6 +23,7 @@ data/
   aggregate/*.json              confusion / κ / bootstrap-CI / recompute / version-certification aggregates
 CONTROLLED_INVENTORY.csv    filenames + reasons for controlled materials (files NOT included)
 CONTROLLED_ACCESS.md        how to request controlled materials
+Supplementary_Material.docx English supplementary material (Sections A1-A6, Tables A1-A5)
 DATA_AVAILABILITY.md        the data-availability statement used in the manuscript
 DATA_LICENSE.md             data license (CC-BY-4.0)
 LICENSE                     code license (MIT)
