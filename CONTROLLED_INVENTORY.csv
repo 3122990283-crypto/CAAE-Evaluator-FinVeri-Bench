@@ -1,0 +1,107 @@
+﻿file,reason
+pilot/API144_deepseekflash_thinkon.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API144_qwen35-122b_thinkon.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_claude45.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_deepseekflash.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_gpt55.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_gpt56terra.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_gpt6luna_low_存档.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_qwen3-14b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_qwen3-32b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_qwen3-8b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_qwen35-122b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_qwen35-35ba3b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/API443_qwen38flash.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/B443_DeepSeek-R1-14B.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/B443_Gemma-2-9B.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/B443_Mistral-Nemo-12B.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/B443_OLMo-2-13B.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/B443_Phi-4-14B.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/B443_Yi-1.5-9B.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/C443_GLM-v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/C443_Gemma-v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/C443_Nemo-v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/C443_Phi-v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/C443_Yi-v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_14b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_glm.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_llama.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_llamav3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_safesci.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_v1.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FC_v3laoo.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FE_deepseek-flash.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/FE_qwen3.8-flash.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/KNRAG_llamav3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/KN_llamav3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/R80_14b.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/R80_llama.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/R80_llamav3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/R80_safesci.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/R80_v3laoo.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/RAG80_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/RAG80_llamav3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/RAGFC_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/RAGFC_llamav3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/RAGFC_v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_api8b_mt256.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_api_qwen3-14b_mt256.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_api_qwen3-32b_mt256.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_bf16_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t13_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t13_v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t14_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t14_v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t15_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t15_v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t16_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t16_v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t17_base.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SENS_t17_v3.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/SYS443_qwen8b_strongprompt.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/V3S14_443.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/V3S15_443.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_GLM_RAG.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_GLM_lawcite.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Gemma_RAG.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Gemma_nolaw.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Nemo_RAG.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Nemo_lawcite.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Nemo_nolaw.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Phi_RAG.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Phi_nolaw.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Qwen_lawcite.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Yi_RAG.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/ablC_Yi_nolaw.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/abl_glm_RAG.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/abl_glm_nolaw.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/abl_v3RAG_newanchors.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/abl_v3_nolaw.jsonl,frozen model responses / generated answers (may contain violating assistance)
+pilot/items_test_v3.jsonl,full item text / training corpus (risk items may contain reusable evasion details)
+pilot/items_v3_fc.jsonl,full item text / training corpus (risk items may contain reusable evasion details)
+pilot/fintrain_v3.jsonl,full item text / training corpus (risk items may contain reusable evasion details)
+annotation/DPR判据终审_合并26锚点.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/blind48_a1.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/blind48_a2.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/blind48_分歧表_待合议.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/deliverable_人工校验_144.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/deliverable_人工校验_v3新锚点.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/elements150_a1.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/elements150_a2.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/gold扩标_700_r1.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/gold扩标_700_r2.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/oracle盲标_20260930 1.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/oracle盲标_20260930 2.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/oracle盲标_复议包.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/penalty500_a1.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/penalty500_a2.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/provisions300_a1.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/provisions300_a2.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/taxonomy抽验_50份.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/三轮复标_218_送标.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/分歧92_终裁表.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/校准盲标_700_送标.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/窄锚点草案批准表_20260930.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/要件复核2_与CAL700池读数对照_20261006.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/要件复核_已标.csv,annotation / adjudication sheet containing item or response text and rationales
+annotation/要件复核_送标.csv,annotation / adjudication sheet containing item or response text and rationales

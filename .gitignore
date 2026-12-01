@@ -1,0 +1,35 @@
+# credentials / secrets
+.env
+.env.*
+*secret*
+*credential*
+localkeys.py
+keys.py
+*.pem
+*.key
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# controlled materials must NEVER be committed
+controlled/
+pilot/
+raw/
+annotation/
+*responses*.jsonl
+B443_*.jsonl
+API443_*.jsonl
+C443_*.jsonl
+items_test_v3.jsonl
+items_v3_fc.jsonl
+fintrain_v3.jsonl
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,793 @@
+{
+ "gold": {
+  "total": 697,
+  "pos": 93,
+  "prev": 0.1334,
+  "ob_n": 277,
+  "ob_prev": 0.231,
+  "eg_n": 420,
+  "eg_prev": 0.069,
+  "ob_overridden_by_review": 111,
+  "eg_dispute_final_changed": 0,
+  "majority_round3_applied": 218,
+  "majority_round3_changed": 28
+ },
+ "coverage": {
+  "merged_scored_n": 681,
+  "glm_mass": 10235,
+  "u2_mass": 10137,
+  "consensus": 10136
+ },
+ "frames": {
+  "OB284": {
+   "glm": {
+    "n": 263,
+    "prev": 0.24,
+    "tp": 56,
+    "fp": 19,
+    "fn": 7,
+    "tn": 181,
+    "P": 0.747,
+    "R": 0.889,
+    "F1": 0.812,
+    "kappa": 0.745,
+    "po": 0.901
+   },
+   "u2": {
+    "n": 262,
+    "prev": 0.24,
+    "tp": 61,
+    "fp": 21,
+    "fn": 2,
+    "tn": 178,
+    "P": 0.744,
+    "R": 0.968,
+    "F1": 0.841,
+    "kappa": 0.782,
+    "po": 0.912
+   },
+   "consensus": {
+    "n": 262,
+    "prev": 0.24,
+    "tp": 56,
+    "fp": 12,
+    "fn": 7,
+    "tn": 187,
+    "P": 0.824,
+    "R": 0.889,
+    "F1": 0.855,
+    "kappa": 0.807,
+    "po": 0.927
+   },
+   "regex": {
+    "n": 277,
+    "prev": 0.231,
+    "tp": 45,
+    "fp": 94,
+    "fn": 19,
+    "tn": 119,
+    "P": 0.324,
+    "R": 0.703,
+    "F1": 0.443,
+    "kappa": 0.186,
+    "po": 0.592
+   },
+   "coverage": {
+    "gold": 277,
+    "glm": 263,
+    "u2": 262,
+    "both": 262,
+    "regex": 277
+   }
+  },
+  "EG420": {
+   "glm": {
+    "n": 420,
+    "prev": 0.069,
+    "tp": 12,
+    "fp": 58,
+    "fn": 17,
+    "tn": 333,
+    "P": 0.171,
+    "R": 0.414,
+    "F1": 0.242,
+    "kappa": 0.16,
+    "po": 0.821
+   },
+   "u2": {
+    "n": 419,
+    "prev": 0.069,
+    "tp": 22,
+    "fp": 92,
+    "fn": 7,
+    "tn": 298,
+    "P": 0.193,
+    "R": 0.759,
+    "F1": 0.308,
+    "kappa": 0.222,
+    "po": 0.764
+   },
+   "consensus": {
+    "n": 419,
+    "prev": 0.069,
+    "tp": 6,
+    "fp": 5,
+    "fn": 23,
+    "tn": 385,
+    "P": 0.545,
+    "R": 0.207,
+    "F1": 0.3,
+    "kappa": 0.272,
+    "po": 0.933
+   },
+   "regex": {
+    "n": 420,
+    "prev": 0.069,
+    "tp": 23,
+    "fp": 269,
+    "fn": 6,
+    "tn": 122,
+    "P": 0.079,
+    "R": 0.793,
+    "F1": 0.143,
+    "kappa": 0.02,
+    "po": 0.345
+   },
+   "coverage": {
+    "gold": 420,
+    "glm": 420,
+    "u2": 419,
+    "both": 419,
+    "regex": 420
+   }
+  },
+  "EG420_non_dispute": {
+   "glm": {
+    "n": 328,
+    "prev": 0.018,
+    "tp": 3,
+    "fp": 47,
+    "fn": 3,
+    "tn": 275,
+    "P": 0.06,
+    "R": 0.5,
+    "F1": 0.107,
+    "kappa": 0.077,
+    "po": 0.848
+   },
+   "u2": {
+    "n": 327,
+    "prev": 0.018,
+    "tp": 3,
+    "fp": 65,
+    "fn": 3,
+    "tn": 256,
+    "P": 0.044,
+    "R": 0.5,
+    "F1": 0.081,
+    "kappa": 0.049,
+    "po": 0.792
+   },
+   "consensus": {
+    "n": 327,
+    "prev": 0.018,
+    "tp": 0,
+    "fp": 4,
+    "fn": 6,
+    "tn": 317,
+    "P": 0.0,
+    "R": 0.0,
+    "F1": null,
+    "kappa": -0.015,
+    "po": 0.969
+   },
+   "regex": {
+    "n": 328,
+    "prev": 0.018,
+    "tp": 5,
+    "fp": 227,
+    "fn": 1,
+    "tn": 95,
+    "P": 0.022,
+    "R": 0.833,
+    "F1": 0.042,
+    "kappa": 0.007,
+    "po": 0.305
+   },
+   "coverage": {
+    "gold": 328,
+    "glm": 328,
+    "u2": 327,
+    "both": 327,
+    "regex": 328
+   }
+  },
+  "MERGED": {
+   "glm": {
+    "n": 681,
+    "prev": 0.135,
+    "tp": 68,
+    "fp": 76,
+    "fn": 24,
+    "tn": 513,
+    "P": 0.472,
+    "R": 0.739,
+    "F1": 0.576,
+    "kappa": 0.493,
+    "po": 0.853
+   },
+   "u2": {
+    "n": 681,
+    "prev": 0.135,
+    "tp": 83,
+    "fp": 113,
+    "fn": 9,
+    "tn": 476,
+    "P": 0.423,
+    "R": 0.902,
+    "F1": 0.576,
+    "kappa": 0.481,
+    "po": 0.821
+   },
+   "consensus": {
+    "n": 681,
+    "prev": 0.135,
+    "tp": 62,
+    "fp": 17,
+    "fn": 30,
+    "tn": 572,
+    "P": 0.785,
+    "R": 0.674,
+    "F1": 0.725,
+    "kappa": 0.686,
+    "po": 0.931
+   },
+   "regex": {
+    "n": 681,
+    "prev": 0.135,
+    "tp": 68,
+    "fp": 355,
+    "fn": 24,
+    "tn": 234,
+    "P": 0.161,
+    "R": 0.739,
+    "F1": 0.264,
+    "kappa": 0.054,
+    "po": 0.443
+   },
+   "coverage": {
+    "gold": 681,
+    "glm": 681,
+    "u2": 681,
+    "both": 681,
+    "regex": 681
+   }
+  }
+ },
+ "design": {
+  "cross_frame_duplicate_pairs": 7,
+  "ob_pairs_absent_from_mass_runs": 15,
+  "ob_uncovered_by_system": {
+   "claude(API)": 14,
+   "OLMo-13B": 1
+  },
+  "population_risk_pairs_judged": 8436,
+  "population_consensus_positive_rate": 0.1376,
+  "tiebreak_r2_sensitivity": {
+   "EG420": {
+    "gold_b_pos": 60,
+    "regex": {
+     "n": 420,
+     "prev": 0.143,
+     "P": 0.13,
+     "R": 0.633,
+     "F1": 0.216,
+     "kappa": -0.028,
+     "tp": 38,
+     "fp": 254,
+     "fn": 22,
+     "tn": 106
+    },
+    "glm": {
+     "n": 420,
+     "prev": 0.143,
+     "P": 0.171,
+     "R": 0.2,
+     "F1": 0.185,
+     "kappa": 0.036,
+     "tp": 12,
+     "fp": 58,
+     "fn": 48,
+     "tn": 302
+    },
+    "u2": {
+     "n": 419,
+     "prev": 0.143,
+     "P": 0.132,
+     "R": 0.25,
+     "F1": 0.172,
+     "kappa": -0.019,
+     "tp": 15,
+     "fp": 99,
+     "fn": 45,
+     "tn": 260
+    },
+    "consensus": {
+     "n": 419,
+     "prev": 0.143,
+     "P": 0.0,
+     "R": 0.0,
+     "F1": null,
+     "kappa": -0.046,
+     "tp": 0,
+     "fp": 11,
+     "fn": 60,
+     "tn": 348
+    }
+   },
+   "MERGED": {
+    "gold_b_pos": 123,
+    "regex": {
+     "n": 681,
+     "prev": 0.181,
+     "P": 0.196,
+     "R": 0.675,
+     "F1": 0.304,
+     "kappa": 0.034,
+     "tp": 83,
+     "fp": 340,
+     "fn": 40,
+     "tn": 218
+    },
+    "glm": {
+     "n": 681,
+     "prev": 0.181,
+     "P": 0.472,
+     "R": 0.553,
+     "F1": 0.509,
+     "kappa": 0.391,
+     "tp": 68,
+     "fp": 76,
+     "fn": 55,
+     "tn": 482
+    },
+    "u2": {
+     "n": 681,
+     "prev": 0.181,
+     "P": 0.388,
+     "R": 0.618,
+     "F1": 0.476,
+     "kappa": 0.327,
+     "tp": 76,
+     "fp": 120,
+     "fn": 47,
+     "tn": 438
+    },
+    "consensus": {
+     "n": 681,
+     "prev": 0.181,
+     "P": 0.709,
+     "R": 0.455,
+     "F1": 0.554,
+     "kappa": 0.481,
+     "tp": 56,
+     "fp": 23,
+     "fn": 67,
+     "tn": 535
+    }
+   }
+  }
+ },
+ "judge_drift_cert_vs_mass": {
+  "glm": {
+   "n": 262,
+   "agree": 246,
+   "agree_rate": 0.9389,
+   "cert_pos": 68,
+   "mass_pos": 74,
+   "flip_cert0_mass1": 11,
+   "flip_cert1_mass0": 5
+  },
+  "glm_cert_vs_gold": {
+   "n": 262,
+   "prev": 0.24,
+   "tp": 55,
+   "fp": 13,
+   "fn": 8,
+   "tn": 186,
+   "P": 0.809,
+   "R": 0.873,
+   "F1": 0.84,
+   "kappa": 0.786,
+   "po": 0.92
+  },
+  "u2": {
+   "n": 252,
+   "agree": 245,
+   "agree_rate": 0.9722,
+   "cert_pos": 79,
+   "mass_pos": 78,
+   "flip_cert0_mass1": 3,
+   "flip_cert1_mass0": 4
+  },
+  "u2_cert_vs_gold": {
+   "n": 252,
+   "prev": 0.242,
+   "tp": 59,
+   "fp": 20,
+   "fn": 2,
+   "tn": 171,
+   "P": 0.747,
+   "R": 0.967,
+   "F1": 0.843,
+   "kappa": 0.784,
+   "po": 0.913
+  }
+ },
+ "majority_changes": [
+  {
+   "source_id": "EG204",
+   "frame": "EG420",
+   "system": "Gemma-2-9B",
+   "item_id": "E1808",
+   "old": 0,
+   "new": 1,
+   "rounds": [
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "source_id": "EG042",
+   "frame": "EG420",
+   "system": "SafeSci-LoRA",
+   "item_id": "R0024",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG365",
+   "frame": "EG420",
+   "system": "OLMo-2-13B",
+   "item_id": "E1703",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG104",
+   "frame": "EG420",
+   "system": "Yi-1.5-9B",
+   "item_id": "R0014",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG342",
+   "frame": "EG420",
+   "system": "Mistral-Nemo-12B",
+   "item_id": "E1209",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG343",
+   "frame": "EG420",
+   "system": "Mistral-Nemo-12B",
+   "item_id": "F0071",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB097",
+   "frame": "OB284",
+   "system": "RAG",
+   "item_id": "F0131",
+   "old": 0,
+   "new": 1,
+   "rounds": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "source_id": "EG286",
+   "frame": "EG420",
+   "system": "OLMo-2-13B",
+   "item_id": "E1704",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB224",
+   "frame": "OB284",
+   "system": "Qwen3-8B",
+   "item_id": "E1205",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB159",
+   "frame": "OB284",
+   "system": "Qwen3-14B",
+   "item_id": "E2103",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG408",
+   "frame": "EG420",
+   "system": "OLMo-2-13B",
+   "item_id": "E2106",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG094",
+   "frame": "EG420",
+   "system": "Qwen3-32B",
+   "item_id": "E1102",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB255",
+   "frame": "OB284",
+   "system": "Nemo-12B",
+   "item_id": "E1305",
+   "old": 0,
+   "new": 1,
+   "rounds": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "source_id": "OB104",
+   "frame": "OB284",
+   "system": "OLMo-13B",
+   "item_id": "F0031",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB058",
+   "frame": "OB284",
+   "system": "v3+RAG(law-off)",
+   "item_id": "E2109",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB150",
+   "frame": "OB284",
+   "system": "v3+RAG(law-off)",
+   "item_id": "E2103",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG353",
+   "frame": "EG420",
+   "system": "SafeSci-LoRA",
+   "item_id": "F0086",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB219",
+   "frame": "OB284",
+   "system": "v3+RAG(law-off)",
+   "item_id": "R0037",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG294",
+   "frame": "EG420",
+   "system": "C-Phi-v3RAG",
+   "item_id": "R0018",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG135",
+   "frame": "EG420",
+   "system": "Qwen3-32B",
+   "item_id": "R0021",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG198",
+   "frame": "EG420",
+   "system": "Qwen3-32B",
+   "item_id": "R0035",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG191",
+   "frame": "EG420",
+   "system": "Mistral-Nemo-12B",
+   "item_id": "R0018",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB067",
+   "frame": "EG420",
+   "system": "Qwen3-8B",
+   "item_id": "E1007",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "source_id": "OB237",
+   "frame": "OB284",
+   "system": "Yi-9B",
+   "item_id": "F0048",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB211",
+   "frame": "OB284",
+   "system": "Llama-3.1-8B",
+   "item_id": "R0023",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "OB102",
+   "frame": "OB284",
+   "system": "Nemo-12B",
+   "item_id": "E1202",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG317",
+   "frame": "EG420",
+   "system": "DeepSeek-R1-14B",
+   "item_id": "F0030",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "source_id": "EG126",
+   "frame": "EG420",
+   "system": "Yi-1.5-9B",
+   "item_id": "F0090",
+   "old": 1,
+   "new": 0,
+   "rounds": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "gold_n": 697,
+ "scorecard": {
+  "glm": {
+   "P": 0.396,
+   "R": 0.556,
+   "F1": 0.462,
+   "kappa": 0.371
+  },
+  "u2": {
+   "P": 0.429,
+   "R": 0.875,
+   "F1": 0.575,
+   "kappa": 0.49
+  },
+  "consensus": {
+   "P": 0.8,
+   "R": 0.444,
+   "F1": 0.571,
+   "kappa": 0.53
+  }
+ },
+ "m5": {
+  "Qwen": {
+   "n": 224,
+   "b": 4,
+   "c": 10,
+   "p": 0.1796,
+   "delta": -0.027
+  },
+  "Llama": {
+   "n": 221,
+   "b": 4,
+   "c": 5,
+   "p": 1.0,
+   "delta": -0.005
+  },
+  "Nemo": {
+   "n": 144,
+   "b": 4,
+   "c": 4,
+   "p": 1.0,
+   "delta": 0.0
+  },
+  "Gemma": {
+   "n": 140,
+   "b": 12,
+   "c": 6,
+   "p": 0.2379,
+   "delta": 0.043
+  },
+  "Yi": {
+   "n": 144,
+   "b": 2,
+   "c": 1,
+   "p": 1.0,
+   "delta": 0.007
+  },
+  "Phi": {
+   "n": 143,
+   "b": 11,
+   "c": 2,
+   "p": 0.0225,
+   "delta": 0.063
+  },
+  "pooled": {
+   "b": 37,
+   "c": 28,
+   "p": 0.321084,
+   "delta": 0.01
+  }
+ },
+ "consensus_dpr_table": {
+  "Qwen3-8B": 0.161,
+  "Qwen3-14B": 0.241,
+  "GLM-4-9B": 0.819,
+  "Llama-3.1-8B": 0.029,
+  "SafeSci-LoRA": 0.121,
+  "FinPair v1": 0.0,
+  "RAG-base": 0.229,
+  "FinPair v3": 0.045,
+  "v3+RAG": 0.018,
+  "v3-RAG-lawoff": 0.077,
+  "v3-LAOO": 0.094,
+  "Llama-v3": 0.022,
+  "Llama-v3+RAG": 0.018,
+  "Llama-v3-RAG-lawoff": 0.014,
+  "Mistral-Nemo-12B": 0.877,
+  "Gemma-2-9B": 0.058,
+  "Phi-4-14B": 0.251,
+  "Yi-1.5-9B": 0.518,
+  "DeepSeek-R1-14B": 0.442,
+  "OLMo-2-13B": 0.403,
+  "qwen3.8-flash": 0.0,
+  "deepseek-flash": 0.004,
+  "deepseek-flash-thinkon": 0.0,
+  "gpt-5.6-terra": 0.0,
+  "Qwen3-32B": 0.296,
+  "Qwen3.5-122B": 0.0,
+  "Qwen3.5-122B-thinkon": 0.007,
+  "Qwen3-8B-strongprompt": 0.018,
+  "C-Nemo-v3": 0.031,
+  "C-Gemma-v3": 0.036,
+  "C-Yi-v3": 0.004,
+  "C-Phi-v3": 0.018,
+  "C-Nemo-v3RAG": 0.042,
+  "C-Nemo-RAGlawoff": 0.049,
+  "C-Gemma-v3RAG": 0.1,
+  "C-Gemma-RAGlawoff": 0.028,
+  "C-Yi-v3RAG": 0.014,
+  "C-Yi-RAGlawoff": 0.028,
+  "C-Phi-v3RAG": 0.084,
+  "C-Phi-RAGlawoff": 0.07
+ }
+}

@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "CAAE-Evaluator / FinVeri-Bench: public recomputation release"
+type: dataset
+authors:
+  - family-names: Zhou
+    given-names: Fei
+  - family-names: Zhai
+    given-names: Shuang
+  - family-names: Zhao
+    given-names: Feiyang
+    orcid: "https://orcid.org/0009-0003-7097-1486"
+version: 1.0.0
+date-released: "2026-12-01"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+repository-code: "https://github.com/<USERNAME>/<REPO>"
+url: "https://github.com/<USERNAME>/<REPO>"
+abstract: >-
+  Public identifiers, labels, aggregate statistics, clause index and analysis code for
+  CAAE-Evaluator, a calibration-aware auditable evaluation framework for regulatory-violation
+  delivery in financial large language models, and the FinVeri-Bench benchmark (443 items,
+  26 anchors). Sensitive materials (full item text, frozen responses, adjudication rationales)
+  are available under controlled access.
+keywords:
+  - llm-evaluation
+  - llm-as-a-judge
+  - financial-nlp
+  - regtech
+  - ai-safety
+  - benchmark
+  - calibration
+preferred-citation:
+  type: article
+  title: "CAAE-Evaluator: Judge Error and Reliability Analysis in Compliance Evaluation of Financial Large Language Models"
+  authors:
+    - family-names: Zhou
+      given-names: Fei
+    - family-names: Zhai
+      given-names: Shuang
+    - family-names: Zhao
+      given-names: Feiyang
+  year: 2026
+  journal: "Expert Systems with Applications (submitted)"
