@@ -121,10 +121,12 @@ in `code/raw_collect_penalties.py` is the public column hash of the CSRC
 See [`CITATION.cff`](CITATION.cff). If you use this release, please cite the
 manuscript and this repository.
 
-Frozen version for reproducibility: **v1.1.2** —
-https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.1.2
+Frozen version for reproducibility: **v1.1.3** —
+https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.1.3
 
-Release history: v1.1.2 adds the pure-label tables, public-edition scripts and
+Release history: v1.1.3 aligns the supplementary prose with the submitted
+manuscript (scope statements phrased as design definitions); v1.1.2 adds the
+pure-label tables, public-edition scripts and
 the data dictionary, and normalizes clause metadata; v1.1.x adds Appendix S
 (restored derivations, pair-level tables, Figures S1-S3); v1.1.1 removes
 residual non-English prose; v1.0.0 remains the condensed A1-A6 release.
