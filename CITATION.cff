@@ -10,7 +10,7 @@ authors:
   - family-names: Zhao
     given-names: Feiyang
     orcid: "https://orcid.org/0009-0003-7097-1486"
-version: 1.0.0
+version: 1.1.0
 date-released: "2026-12-01"
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"

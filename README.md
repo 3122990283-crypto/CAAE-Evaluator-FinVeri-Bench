@@ -23,7 +23,7 @@ data/
   aggregate/*.json              confusion / κ / bootstrap-CI / recompute / version-certification aggregates
 CONTROLLED_INVENTORY.csv    filenames + reasons for controlled materials (files NOT included)
 CONTROLLED_ACCESS.md        how to request controlled materials
-Supplementary_Material.docx English supplementary material (Sections A1-A6, Tables A1-A5)
+Supplementary_Material.docx English supplementary material (A1-A6 + Appendix S: S1-S13, Tables S1-S13, Figures S1-S3)
 DATA_AVAILABILITY.md        the data-availability statement used in the manuscript
 DATA_LICENSE.md             data license (CC-BY-4.0)
 LICENSE                     code license (MIT)
@@ -71,7 +71,7 @@ environment variables if you re-run live judging. Do not commit `.env` or key fi
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff). If you use this release, please cite the manuscript and this repository.
-Frozen version for reproducibility: **v1.0.0** — https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.0.0
+Frozen version for reproducibility: **v1.1.0** — https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.1.0 (v1.1.0 adds Appendix S: restored derivations, pair-level tables and Figures S1–S3; v1.0.0 remains the condensed A1–A6 release).
 
 ## Contact
 
