@@ -5,11 +5,13 @@ type: dataset
 authors:
   - family-names: Zhou
     given-names: Fei
+    orcid: "https://orcid.org/0009-0003-7097-1486"
   - family-names: Zhai
     given-names: Shuang
+    orcid: "https://orcid.org/0009-0001-4130-3011"
   - family-names: Zhao
     given-names: Feiyang
-    orcid: "https://orcid.org/0009-0003-7097-1486"
+    orcid: "https://orcid.org/0009-0000-5573-2207"
 version: 1.1.1
 date-released: "2026-12-01"
 license: MIT

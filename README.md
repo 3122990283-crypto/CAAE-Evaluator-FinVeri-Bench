@@ -75,5 +75,5 @@ Frozen version for reproducibility: **v1.1.1** — https://github.com/3122990283
 
 ## Contact
 
-Corresponding author: Feiyang Zhao — 1024959268@qq.com
+Corresponding author: Shuang Zhai — 1337415686@qq.com
 Controlled-access requests: see [`CONTROLLED_ACCESS.md`](CONTROLLED_ACCESS.md).

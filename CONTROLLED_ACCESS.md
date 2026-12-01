@@ -22,7 +22,7 @@ that all reported tables can be recomputed **without** these controlled files.
 
 ## How to request
 
-1. Email the corresponding author: **1024959268@qq.com** with subject
+1. Email the corresponding author: **1337415686@qq.com** with subject
    "Controlled access request — CAAE-Evaluator / FinVeri-Bench".
 2. Include: your name, affiliation, position, intended research use, which category(ies)
    you need, and confirmation that you will not redistribute or use the materials to
