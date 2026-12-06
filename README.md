@@ -4,7 +4,7 @@ Companion code and recomputation artifacts for the manuscript:
 
 > **CAAE-Evaluator: Judge Error and Reliability Analysis in Compliance Evaluation of Financial Large Language Models**
 > Fei Zhou, Shuang Zhai, Feiyang Zhao — Chongqing Institute of Engineering
-> Submitted to *Expert Systems with Applications* (2026-12-01).
+> Submitted to *Journal of Information Security and Applications* (2026-12).
 
 This repository releases the **identifiers, pure labels, aggregate statistics,
 clause index and analysis code** needed to recompute the reported results.
@@ -121,10 +121,12 @@ in `code/raw_collect_penalties.py` is the public column hash of the CSRC
 See [`CITATION.cff`](CITATION.cff). If you use this release, please cite the
 manuscript and this repository.
 
-Frozen version for reproducibility: **v1.1.3** —
-https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.1.3
+Frozen version for reproducibility: **v1.1.4** —
+https://github.com/3122990283-crypto/CAAE-Evaluator-FinVeri-Bench/releases/tag/v1.1.4
 
-Release history: v1.1.3 aligns the supplementary prose with the submitted
+Release history: v1.1.4 retargets the companion manuscript submission to the
+Journal of Information Security and Applications (no data or code changes);
+v1.1.3 aligns the supplementary prose with the submitted
 manuscript (scope statements phrased as design definitions); v1.1.2 adds the
 pure-label tables, public-edition scripts and
 the data dictionary, and normalizes clause metadata; v1.1.x adds Appendix S
